@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Find simple recipes in RecipeBook. Start with a warm apple crisp served with vanilla ice cream.">
-    <title>RecipeBook | Apple Crisp</title>
+    <meta name="description" content="Discover simple recipes and search RecipeBook by dish name, description, or category.">
+    <title>RecipeBook</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="RecipeBook | Apple Crisp">
-    <meta property="og:description" content="A simple apple crisp served warm with vanilla ice cream.">
+    <meta property="og:title" content="RecipeBook">
+    <meta property="og:description" content="Find easy recipes for main dishes, sides, and desserts.">
     <meta property="og:url" content="https://isaacpacasbyui.github.io/wdd131/recipes/">
     <meta property="og:image" content="https://isaacpacasbyui.github.io/wdd131/recipes/images/social-preview.png">
     <meta property="og:image:width" content="1200">
@@ -16,8 +16,8 @@
     <meta property="og:image:alt" content="Apple crisp topped with vanilla ice cream">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="RecipeBook | Apple Crisp">
-    <meta name="twitter:description" content="A simple apple crisp served warm with vanilla ice cream.">
+    <meta name="twitter:title" content="RecipeBook">
+    <meta name="twitter:description" content="Find easy recipes for main dishes, sides, and desserts.">
     <meta name="twitter:image" content="https://isaacpacasbyui.github.io/wdd131/recipes/images/social-preview.png">
     <meta name="twitter:image:alt" content="Apple crisp topped with vanilla ice cream">
 
@@ -25,6 +25,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap">
     <link rel="stylesheet" href="recipes.css">
+    <script src="recipes.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -33,30 +34,16 @@
     </header>
 
     <main>
-        <div class="search" role="search">
+        <form id="recipe-search-form" class="search" role="search">
             <input type="search" id="recipe-search"
                 placeholder="Find a recipe" aria-label="Find a recipe">
-            <button type="button" aria-label="Search">
+            <button type="submit" aria-label="Search">
                 <img src="images/search.svg" alt="">
             </button>
-        </div>
+        </form>
 
-        <article class="recipe">
-            <img class="recipe-photo" src="images/apple-crisp.jpg"
-                alt="Apple crisp topped with a scoop of vanilla ice cream">
-
-            <div class="recipe-details">
-                <span class="tag">dessert</span>
-                <h2>Apple Crisp</h2>
-                <span class="rating" role="img" aria-label="Rating: 4 out of 5 stars">
-                    <span aria-hidden="true">★★★★</span><span class="star-empty" aria-hidden="true">☆</span>
-                </span>
-                <p class="recipe-description">
-                    This apple crisp recipe is a simple yet delicious fall dessert
-                    that's great served warm with vanilla ice cream.
-                </p>
-            </div>
-        </article>
+        <p id="search-status" class="search-status" role="status"></p>
+        <div id="recipe-results"></div>
     </main>
 
     <footer class="site-footer">

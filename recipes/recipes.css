@@ -72,6 +72,22 @@ h1 {
     width: 28px;
 }
 
+.search-status:empty,
+.search-status.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+#recipe-results {
+    display: grid;
+    gap: 0.75rem;
+}
+
 .recipe {
     display: flex;
     flex-direction: column;
@@ -84,6 +100,12 @@ h1 {
 .recipe-photo {
     width: 100%;
     align-self: flex-start;
+}
+
+.recipe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
 }
 
 .tag {
@@ -101,13 +123,26 @@ h1 {
 }
 
 .rating {
+    display: inline-flex;
+    gap: 0.1em;
     color: #a85b00;
     font-size: 1.2rem;
-    letter-spacing: 0.1em;
 }
 
 .star-empty {
     color: #171717;
+}
+
+.star-half {
+    position: relative;
+}
+
+.star-half::before {
+    position: absolute;
+    width: 50%;
+    overflow: hidden;
+    color: #a85b00;
+    content: "★";
 }
 
 .recipe-description {
