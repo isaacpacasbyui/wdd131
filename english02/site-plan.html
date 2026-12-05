@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WDD 131 personal site plan for PlisCompany English and its interactive course finder.">
+  <title>PlisCompany English | WDD 131 Site Plan</title>
+  <link rel="stylesheet" href="site-plan.css">
+</head>
+<body>
+  <header>
+    <h1>PlisCompany English Site Plan</h1>
+    <h2>Isaac Pacas</h2>
+    <p>WDD 131</p>
+  </header>
+
+  <main>
+    <hr>
+    <h2>Overview</h2>
+    <h3>Purpose</h3>
+    <p>I am building a website for PlisCompany English so prospective students can compare live online English courses by level, goal, schedule, and price. Visitors can choose a course and ask about enrollment through WhatsApp.</p>
+
+    <h3>Audience</h3>
+    <p>The site is for Spanish-speaking learners in Ecuador ages 12 and older, including adults learning English for work, and parents or guardians helping a teen choose a course.</p>
+
+    <h3>Dynamic Elements</h3>
+    <p>The course finder will render cards from an array of course objects. Each object will hold the course name, level, goal, schedule, price, description, and WhatsApp inquiry text. JavaScript will select the two filters and listen for changes. It will use <code>filter()</code> to find courses that match both selections and <code>map()</code> to build the visible cards. It will also update a live results count and display a message if the selected combination has no matches. A reset button will restore both selections and show all courses.</p>
+
+    <h3>Pseudocode for the Course Finder</h3>
+    <ol class="algorithm">
+      <li>Store the three courses as objects in an array. Give each course a level and a goal category.</li>
+      <li>Select the level menu, goal menu, reset button, results container, and live status element.</li>
+      <li>On page load, call <code>renderCourses()</code> with the full array.</li>
+      <li>When either menu changes, read both selections and call <code>filterCourses(level, goal)</code>.
+        <ul>
+          <li>Keep a course if both selections match it. Treat “All” as a match for any value in its menu.</li>
+          <li>Pass the filtered array to <code>renderCourses()</code>.</li>
+        </ul>
+      </li>
+      <li>Inside <code>renderCourses()</code>, update the result count. If the array is empty, clear the cards and show the no-results message. Otherwise, map the matching objects into course cards and add a WhatsApp inquiry link to each card.</li>
+      <li>When the reset button is clicked, set both menus back to “All” and render the full array.</li>
+    </ol>
+
+    <hr>
+    <h2>Branding</h2>
+    <h3>Website Logo</h3>
+    <img src="images/pliscompany-english-logo.png" width="840" height="240" alt="PlisCompany English wordmark with a palm tree and sun">
+
+    <hr>
+    <h2>Style Guide</h2>
+    <h3>Color Palette</h3>
+    <p>Navy is for headings, body text, and primary buttons. Soft green is for navigation and secondary surfaces. Terracotta is for accents and focus indicators. Warm ivory is for supporting content panels.</p>
+    <p><a href="https://coolors.co/18334a-ddebe4-a54b2a-f8f5ee">View the PlisCompany English color palette</a></p>
+
+    <table class="colors">
+      <thead>
+        <tr>
+          <th scope="col">Primary</th>
+          <th scope="col">Secondary</th>
+          <th scope="col">Accent 1</th>
+          <th scope="col">Accent 2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="primary">#18334A</td>
+          <td class="secondary">#DDEBE4</td>
+          <td class="accent1">#A54B2A</td>
+          <td class="accent2">#F8F5EE</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Typography</h3>
+    <h4>Heading Font · Georgia</h4>
+    <p>Georgia gives page titles and course headings a clear visual hierarchy.</p>
+    <h4>Paragraph Font · Arial</h4>
+    <p>Arial keeps descriptions, schedule details, and form labels easy to scan on small screens. Both fonts are available as system fonts.</p>
+
+    <h3>Normal Paragraph Example</h3>
+    <p lang="es">Las clases son en vivo por Microsoft Teams, dos veces por semana. Revisa los cursos para conocer el horario de cada grupo.</p>
+
+    <h3>Colored Paragraph Example</h3>
+    <p class="colored" lang="es">¿Tienes dudas sobre tu nivel? Escríbenos por WhatsApp y te orientamos.</p>
+
+    <h3>Navigation</h3>
+    <nav lang="es" aria-label="Vista previa de la navegación">
+      <a href="#home-content">Inicio</a>
+      <a href="#courses-content">Cursos</a>
+    </nav>
+
+    <hr>
+    <h2>Content</h2>
+    <p>The public pages will be written in Spanish. Both pages will use the PlisCompany English logo, the same navigation, and a footer with a WhatsApp contact link.</p>
+
+    <h3 id="home-content">Home Page · Inicio</h3>
+    <div class="copy" lang="es">
+      <h4>Aprende inglés en vivo con PlisCompany</h4>
+      <p>Estudia desde donde estés con clases en vivo por Microsoft Teams. Tenemos cursos para adolescentes desde los 12 años y adultos que quieren usar el inglés en sus estudios, en el día a día o en el trabajo.</p>
+      <p><strong>Ver cursos</strong></p>
+      <h4>Cómo funcionan las clases</h4>
+      <ul>
+        <li><strong>Modalidad.</strong> Clases grupales en línea por Microsoft Teams.</li>
+        <li><strong>Frecuencia.</strong> Dos clases por semana, de 8 a 10 p. m., hora de Ecuador continental.</li>
+        <li><strong>Precio.</strong> $40 al mes o $10 por semana.</li>
+      </ul>
+      <h4>¿Tienes dudas sobre tu nivel?</h4>
+      <p>Escríbenos por WhatsApp y te ayudamos a elegir un curso.</p>
+      <p><strong>Consultar por WhatsApp</strong></p>
+    </div>
+    <p>“Ver cursos” will open <code>courses.html</code>. I plan to use a photo of a learner practicing English in a video call, with alt text in Spanish. The logo and hero photo will be above the class details.</p>
+
+    <h3 id="courses-content">Child Page · Cursos</h3>
+    <div class="copy" lang="es">
+      <h4>Encuentra tu curso de inglés</h4>
+      <p>Elige un nivel, un objetivo o ambos para comparar los cursos disponibles.</p>
+      <ul>
+        <li><strong>Nivel:</strong> Todos los niveles, A1/A2, B1/B2, Inglés para profesionales.</li>
+        <li><strong>Objetivo:</strong> Todos los objetivos, Inglés cotidiano, Inglés para el trabajo.</li>
+        <li><strong>Botón:</strong> Limpiar filtros.</li>
+      </ul>
+
+      <h4>Inglés básico · A1/A2</h4>
+      <p>Practica cómo presentarte, hacer preguntas sencillas y comunicarte en situaciones cotidianas. Lunes y jueves, de 8 a 10 p. m. por Microsoft Teams. $40 al mes o $10 por semana. <strong>Consultar por WhatsApp.</strong></p>
+
+      <h4>Inglés intermedio · B1/B2</h4>
+      <p>Amplía tu vocabulario y practica cómo contar experiencias, explicar tus ideas y participar en conversaciones más largas. Martes y viernes, de 8 a 10 p. m. por Microsoft Teams. $40 al mes o $10 por semana. <strong>Consultar por WhatsApp.</strong></p>
+
+      <h4>Inglés para profesionales</h4>
+      <p>Practica el inglés que necesitas para correos, reuniones, entrevistas y presentaciones. Miércoles y sábado, de 8 a 10 p. m. por Microsoft Teams. $40 al mes o $10 por semana. <strong>Consultar por WhatsApp.</strong></p>
+
+      <p>Horarios en la hora de Ecuador continental.</p>
+      <p><strong>Sin coincidencias.</strong> No hay cursos para esa combinación. Cambia tus filtros o selecciona “Limpiar filtros”.</p>
+    </div>
+    <p>The two general English courses will match “Inglés cotidiano.” The professional course will match “Inglés para el trabajo.” Each course card will link to PlisCompany’s WhatsApp Business contact with that course name in the draft message.</p>
+
+    <hr>
+    <h2>Wireframes</h2>
+    <p>Each digital wireframe shows the same page at a wide and a narrow viewport. The public site will be built mobile first.</p>
+
+    <h3>Home Page</h3>
+    <figure>
+      <img src="images/home-wireframe.png" width="1400" height="1120" alt="Home page layouts. Desktop places the introduction next to the learner photo. Mobile stacks the introduction, photo, class details, and WhatsApp contact.">
+      <figcaption>The main action leads to Cursos. Class format, schedule, and price appear below the hero.</figcaption>
+    </figure>
+
+    <h3>Child Page · Course Finder</h3>
+    <figure>
+      <img src="images/courses-wireframe.png" width="1400" height="1120" alt="Course finder layouts. Desktop shows two filters above a row of result cards. Mobile stacks the filters and the course cards in a single column.">
+      <figcaption>The result count, course cards, and no-results message share the area below the filters.</figcaption>
+    </figure>
+
+    <hr>
+    <h2>Final Site Checks</h2>
+    <p>I will publish both pages on GitHub Pages, validate the HTML and CSS, check the layouts against the wireframes, and test the filters, reset button, and WhatsApp links on mobile and desktop. I will target at least 90 for Lighthouse Performance and 96 for Lighthouse Accessibility.</p>
+  </main>
+</body>
+</html>
