@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Isaac Pacas">
+    <meta name="description" content="Find a PlisCompany English course by level and goal. Compare schedules and tuition and ask about enrollment on WhatsApp.">
+    <title>Find an English Course | PlisCompany English</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/pliscompany-english-logo.png" width="840" height="240" alt="PlisCompany English home">
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="courses.html" aria-current="page">Courses</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container finder">
+        <h1>Find your English course</h1>
+        <p class="finder-intro">Choose a level, a learning goal, or both to compare live online courses.</p>
+
+        <form class="filters" id="course-filters" aria-label="Filter courses">
+            <div class="filter-field">
+                <label for="level-filter">Level</label>
+                <select id="level-filter" name="level">
+                    <option value="all">All levels</option>
+                    <option value="a1-a2">A1/A2</option>
+                    <option value="b1-b2">B1/B2</option>
+                    <option value="professional">English for Professionals</option>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label for="goal-filter">Learning goal</label>
+                <select id="goal-filter" name="goal">
+                    <option value="all">All goals</option>
+                    <option value="everyday">Everyday English</option>
+                    <option value="work">English for Work</option>
+                </select>
+            </div>
+
+            <button class="button button-secondary" type="reset">Clear filters</button>
+        </form>
+
+        <p class="results-status" id="results-status" role="status"></p>
+        <div class="course-grid" id="course-results"></div>
+
+        <noscript>
+            <p>Enable JavaScript to use the course finder, or <a href="https://wa.me/593998800265">ask about courses on WhatsApp</a>.</p>
+        </noscript>
+
+        <p class="schedule-note">All classes meet from 8 to 10 p.m. mainland Ecuador time on Microsoft Teams.</p>
+
+        <template id="course-card">
+            <article class="course-card">
+                <p class="course-level"></p>
+                <h2 class="course-name"></h2>
+                <p class="course-description"></p>
+                <dl class="course-details">
+                    <div>
+                        <dt>Class days</dt>
+                        <dd class="course-schedule"></dd>
+                    </div>
+                    <div>
+                        <dt>Tuition</dt>
+                        <dd class="course-price"></dd>
+                    </div>
+                </dl>
+                <a class="button button-primary course-link">Ask on WhatsApp <span aria-hidden="true">↗</span></a>
+            </article>
+        </template>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p><strong>PlisCompany English</strong><span>Quito, Ecuador · Online classes</span></p>
+            <div class="footer-links">
+                <a href="https://wa.me/593998800265">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
