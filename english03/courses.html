@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Isaac Pacas">
+    <meta name="description" content="Encuentra tu curso de inglés en PlisCompany según tu nivel y objetivo. Compara horarios y precios, y consulta por WhatsApp cómo inscribirte.">
+    <title>Cursos de inglés | PlisCompany English</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/pliscompany-english-logo.png" width="840" height="240" alt="PlisCompany English, inicio">
+            </a>
+            <nav aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="courses.html" aria-current="page">Cursos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container finder">
+        <h1>Encuentra tu curso de inglés</h1>
+        <p class="finder-intro">Filtra por nivel, por objetivo o por ambos para encontrar el curso que buscas.</p>
+
+        <form class="filters" id="course-filters" aria-label="Filtrar cursos">
+            <div class="filter-field">
+                <label for="level-filter">Nivel</label>
+                <select id="level-filter" name="level">
+                    <option value="all">Todos los niveles</option>
+                    <option value="a1-a2">A1/A2</option>
+                    <option value="b1-b2">B1/B2</option>
+                    <option value="professional">Inglés para profesionales</option>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label for="goal-filter">Objetivo</label>
+                <select id="goal-filter" name="goal">
+                    <option value="all">Todos los objetivos</option>
+                    <option value="everyday">Inglés para la vida diaria</option>
+                    <option value="work">Inglés para el trabajo</option>
+                </select>
+            </div>
+
+            <button class="button button-secondary" type="reset">Limpiar filtros</button>
+        </form>
+
+        <p class="results-status" id="results-status" role="status"></p>
+        <div class="course-grid" id="course-results"></div>
+
+        <noscript>
+            <p>Activa JavaScript para filtrar los cursos o <a href="https://wa.me/593998800265">consulta por WhatsApp</a>.</p>
+        </noscript>
+
+        <p class="schedule-note">Todas las clases son por Microsoft Teams, de 8:00 a 10:00 p. m., hora de Ecuador continental.</p>
+
+        <template id="course-card">
+            <article class="course-card">
+                <p class="course-level"></p>
+                <h2 class="course-name"></h2>
+                <p class="course-description"></p>
+                <dl class="course-details">
+                    <div>
+                        <dt>Días de clase</dt>
+                        <dd class="course-schedule"></dd>
+                    </div>
+                    <div>
+                        <dt>Precio</dt>
+                        <dd class="course-price"></dd>
+                    </div>
+                </dl>
+                <a class="button button-primary course-link">Consulta por WhatsApp <span aria-hidden="true">↗</span></a>
+            </article>
+        </template>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p><strong>PlisCompany English</strong><span>Quito, Ecuador · Clases en línea</span></p>
+            <div class="footer-links">
+                <a href="https://wa.me/593998800265">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
