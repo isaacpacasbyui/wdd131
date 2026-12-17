@@ -16,7 +16,7 @@ const courses = [
  ['A1–A2','Conversación básica','Practica diálogos breves sobre tu familia, tus gustos y la vida diaria.'],
  ['B1–B2','Conversación intermedia','Narra experiencias, negocia planes y participa en discusiones grupales.'],
  ['C1–C2','Conversación avanzada','Debate, interpreta intenciones y defiende posturas con naturalidad.'],
- ['Business English','Inglés para profesionales','Prepara entrevistas, reuniones, presentaciones y correos de trabajo.']
+ ['Business English','Inglés para profesionales(para niveles B2, C1, C2)','Prepara entrevistas, reuniones, presentaciones y correos de trabajo.']
 ].map(([level,title,desc],id)=>({level,title,desc,id,goal:id<5?'Inglés general':id<8?'Conversación':'Inglés profesional'}));
 const label = c => c.title+' · '+c.level;
 const selected = courses[params.get('curso')]?.id ?? null;
@@ -40,7 +40,7 @@ function renderCourses(){
  <p class="course-level">${c.level} · ${c.goal}</p><h2 class="course-name">${c.title}</h2>
  <p class="course-description">${c.desc}</p>
  <div class="course-details"><strong>5 meses · 2 clases por semana</strong><a href="horarios.html">Ver días y horas</a>
- <p><b>$40</b> al mes o <b>$180</b> por el curso completo (10 % de descuento).</p>
+ <p><b>$40</b> al mes o <b>$180</b> por el curso completo (ya incluido el 10 % de descuento).</p>
  <a class="button button-primary" href="prueba.html?curso=${c.id}">Toma la prueba de ubicación</a>
  <a class="button button-secondary" href="inscripcion.html?curso=${c.id}">Inscríbete directamente</a></div></article>`).join('');
 }
