@@ -1,0 +1,61 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const whatsapp = text => 'https://wa.me/593998800265?text=' + encodeURIComponent(text);
+const days = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const slots = days.slice(0,4).flatMap((day,i)=>days.slice(i+1).map(second=>day+' y '+second.toLowerCase()));
+const courses = [
+ ['A1','Inglés inicial','Aprende a presentarte, hacer compras y pedir información.'],
+ ['A2','Inglés elemental','Habla de tu rutina, de viajes y de tus planes con más soltura.'],
+ ['B1','Inglés intermedio','Cuenta experiencias, expresa opiniones y resuelve situaciones cotidianas.'],
+ ['B2','Inglés intermedio alto','Argumenta tus ideas, comprende entrevistas y escribe textos detallados.'],
+ ['C1','Inglés avanzado','Trabaja el registro, la precisión y los matices del inglés académico y social.'],
+ ['A1–A2','Conversación básica','Practica diálogos breves sobre tu familia, tus gustos y la vida diaria.'],
+ ['B1–B2','Conversación intermedia','Narra experiencias, negocia planes y participa en discusiones grupales.'],
+ ['C1–C2','Conversación avanzada','Debate, interpreta intenciones y defiende posturas con naturalidad.'],
+ ['Business English','Inglés para profesionales','Prepara entrevistas, reuniones, presentaciones y correos de trabajo.']
+].map(([level,title,desc],id)=>({level,title,desc,id,goal:id<5?'Inglés general':id<8?'Conversación':'Inglés profesional'}));
+const label = c => c.title+' · '+c.level;
+const selected = courses[params.get('curso')]?.id ?? null;
+if ($('slots')) $('slots').innerHTML=slots.map(day=>'<li>'+day+'</li>').join('');
+function renderCourses(){
+ const filtered = courses.filter(c=>(!$('level').value || c.level.includes($('level').value)) && (!$('goal').value || c.goal===$('goal').value));
+ $('count').textContent=filtered.length ? filtered.length+' de 9 cursos' : 'Sin coincidencias. Prueba con otro nivel o limpia los filtros.';
+ $('cards').innerHTML=filtered.map(c=>`<article class="course-card">
+ <p class="course-level">${c.level} · ${c.goal}</p><h2 class="course-name">${c.title}</h2>
+ <p class="course-description">${c.desc}</p>
+ <div class="course-details"><strong>5 meses · 2 clases por semana</strong><a href="horarios.html">Ver los 14 horarios</a>
+ <p><b>$40</b> al mes o <b>$180</b> por el curso completo (10 % de descuento).</p>
+ <a class="button button-primary" href="prueba.html?curso=${c.id}">Toma la prueba de ubicación</a>
+ <a class="button button-secondary" href="inscripcion.html?curso=${c.id}">Inscríbete directamente</a></div></article>`).join('');
+}
+if($('filters')){
+ $('filters').onchange=renderCourses;
+ $('filters').onreset=()=>setTimeout(renderCourses);
+ renderCourses();
+}
+const storageKey='pept-v3';
+function readAttempt(){
+ try{return JSON.parse(sessionStorage.getItem(storageKey))}catch{return null}
+}
+if($('signup')){
+ const record=params.has('resultado') ? readAttempt() : null;
+ const summary=record?.done ? record.report : '';
+ const options=items=>items.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+ $('signup').innerHTML=`<h1>Solicita tu cupo</h1>
+ <p>5 meses · Dos clases por semana de 8:00 a 10:00 p. m. (Quito).</p>
+ <form id="request">
+ <label>Nombre y apellido<input required id="name" autocomplete="name" maxlength="75" pattern=".*\\S.*"></label>
+ <label>Curso<select id="course" required><option value="">Elige tu curso</option>${options(courses.map(label))}</select></label>
+ <label>Horario preferido<select id="day" required><option value="">Elige tus días</option>${options(slots)}</select></label>
+ <label>Forma de pago<select id="pay" required><option value="">Elige una opción</option><option>$40 mensuales</option><option>$180 por el curso completo</option></select></label>
+ <p>Confirma el envío del mensaje en WhatsApp. La academia verificará el cupo antes del pago.</p>
+ <button class="button button-primary">Solicitar inscripción por WhatsApp</button></form>`;
+ $('course').value=selected??'';
+ if(summary) $('name').value=record.name;
+ $('request').onsubmit=e=>{
+  e.preventDefault();
+  const text=['Hola, PlisCompany. Soy '+$('name').value.trim()+'.','Quiero inscribirme en '+label(courses[$('course').value]),slots[$('day').value]+' de 20:00 a 22:00 (Quito).','Pago: '+$('pay').value,summary].join('\n');
+  location.href=whatsapp(text);
+ };
+}

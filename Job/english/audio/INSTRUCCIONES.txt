@@ -1,0 +1,5 @@
+Coloca aquí las tres grabaciones de la prueba, sin renombrar la carpeta audio.
+listening-basic.mp3
+listening-intermediate.mp3
+listening-advanced.mp3
+El sitio intenta reproducir primero el archivo MP3. Si falla, intenta usar una voz en inglés del navegador. La disponibilidad y la voz dependen del dispositivo.

@@ -1,0 +1,15 @@
+PlisCompany English · Actualización de la carpeta english de WDD 131
+
+1. Guarda una copia de tu carpeta actual fuera del sitio. Descomprime el ZIP. Copia el contenido de english dentro de la carpeta english existente. Evita crear english/english. Conserva los archivos adicionales que tengas, como site-plan.html.
+2. Agrega tus grabaciones en english/audio/ usando exactamente estos nombres:
+   listening-basic.mp3
+   listening-intermediate.mp3
+   listening-advanced.mp3
+   Las seis imágenes están en english/images. Si cambiaste alguna, reemplázala por tu propia versión con el mismo nombre.
+3. En VS Code abre english/index.html con Live Server. Verifica el catálogo, Horarios, inscripción directa y prueba. El enlace directo al examen termina en /prueba.html. Publica en tu alojamiento habitual cuando hayas revisado el sitio.
+4. Para verificar las grabaciones antes de publicar, abre cada MP3 desde la carpeta audio de tu servidor. Una voz del navegador es solo un respaldo y puede faltar en algunos dispositivos.
+5. Los horarios, cursos y teléfono se configuran en main.js. El contenido del examen está en preguntas.js. Cada pregunta contiene en orden el enunciado, cuatro respuestas y el índice correcto (0, 1, 2 o 3).
+6. El cronómetro en placement.js cuenta 50 minutos desde el inicio, sin reiniciarse entre secciones. Si se suspende la pestaña, el reloj sigue corriendo y la prueba vence al volver. Cada bloque de cuatro preguntas de Listening comparte dos reproducciones. La opción No sé vale cero. Se cuenta la opción ya seleccionada al vencer el tiempo.
+7. La ubicación interna usa 35 % de gramática, 40 % de escucha y 25 % de lectura. Los cortes provisionales para A2, B1, B2 y C1 son 25, 40, 55 y 70. Para intermedio exige 5/12 en escucha. Para avanzado exige 9/12 y 3/4 en el último audio. Las notas bajas por falta de tiempo requieren revisión. No acredita el dominio oral.
+8. Al finalizar antes del límite se muestra el resultado y un botón de envío. Al vencer se intenta abrir WhatsApp con el resumen; el estudiante debe pulsar Enviar. Si no abre, puede usar el botón. Si vuelve a la misma pestaña puede consultar el resultado y pedir cupo. El sitio no guarda registros en un servidor, no verifica pagos ni envía mensajes en segundo plano.
+9. El intento se conserva en sessionStorage de la pestaña. Es una prueba orientativa, sin supervisión. No hay controles de seguridad de examen oficial. Para otro alumno usa Borrar mis datos al finalizar.
