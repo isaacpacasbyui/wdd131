@@ -22,13 +22,25 @@ const label = c => c.title+' · '+c.level;
 const selected = courses[params.get('curso')]?.id ?? null;
 if ($('slots')) $('slots').innerHTML=slots.map(day=>'<li>'+day+'</li>').join('');
 function renderCourses(){
- const filtered = courses.filter(c=>(!$('level').value || c.level.includes($('level').value)) && (!$('goal').value || c.goal===$('goal').value));
- $('count').textContent=filtered.length ? filtered.length+' de 9 cursos' : 'Sin coincidencias. Prueba con otro nivel o limpia los filtros.';
+ const level = $('level').value;
+ const goal = $('goal').value;
+ const professional = 'Inglés profesional';
+ const eligible = !level || ['B2','C1','C2'].includes(level);
+ const filtered = courses.filter(course => {
+  if (goal && course.goal !== goal) return false;
+  if (course.goal === professional) return eligible;
+  return !level || course.level.includes(level);
+ });
+ if (goal === professional && !eligible) {
+  $('count').textContent = 'Se requiere de un nivel mínimo intermedio B2 para tomar cursos de Inglés para profesionales.';
+ } else {
+  $('count').textContent = filtered.length ? filtered.length+' de '+courses.length+' cursos' : 'Sin coincidencias. Prueba con otro nivel o limpia los filtros.';
+ }
  $('cards').innerHTML=filtered.map(c=>`<article class="course-card">
  <p class="course-level">${c.level} · ${c.goal}</p><h2 class="course-name">${c.title}</h2>
  <p class="course-description">${c.desc}</p>
  <div class="course-details"><strong>5 meses · 2 clases por semana</strong><a href="horarios.html">Ver días y horas</a>
- <p><b>$40</b> al mes o <b>$180</b> por el curso completo (ya aplicado el 10 % de descuento).</p>
+ <p><b>$40</b> al mes o <b>$180</b> por el curso completo (10 % de descuento).</p>
  <a class="button button-primary" href="prueba.html?curso=${c.id}">Toma la prueba de ubicación</a>
  <a class="button button-secondary" href="inscripcion.html?curso=${c.id}">Inscríbete directamente</a></div></article>`).join('');
 }
