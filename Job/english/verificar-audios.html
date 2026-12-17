@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlisCompany · Revisión de audios</title>
+<style>body{background:#f8f5ee;color:#18334a;max-width:680px;margin:2rem auto;padding:0 1rem;font:17px/1.5 system-ui}section{background:white;border-radius:16px;padding:1rem;margin:12px 0}audio{display:block;width:100%;margin-top:12px}a{color:#006357;overflow-wrap:anywhere}p{margin:.5rem 0}h1{font: bold 2rem Georgia}b{color:#994126}strong{color:#006357}</style>
+<h1>PlisCompany · Prueba de sonido</h1>
+<p>Comprueba tus tres grabaciones sin empezar el examen. Pulsa ▶ en cada reproductor y escucha la voz. Esta página solo reproduce archivos.</p>
+<main></main>
+<script>
+['basic','intermediate','advanced'].forEach((name,i)=>{
+ const path='audio/listening-'+name+'.mp3';
+ const section=document.createElement('section');
+ section.innerHTML='<strong>'+['Básico','Intermedio','Avanzado'][i]+'</strong><br><a target="_blank" href="'+path+'">'+path+'</a><p role="status">Comprobando…</p><audio controls preload="metadata"></audio>';
+ document.querySelector('main').append(section);
+ const a=section.querySelector('audio'),p=section.querySelector('p');
+ a.onloadedmetadata=()=>p.textContent='Audio detectado · '+Math.round(a.duration)+' segundos';
+ a.onerror=async()=>{
+  p.innerHTML='<b>No se puede abrir.</b> Comprueba el nombre completo, la carpeta y el formato.';
+  if(location.protocol.startsWith('http'))try{
+   const res=await fetch(path,{method:'HEAD',cache:'no-store'});
+   if(res.status===404)p.textContent='404 · No se encontró el archivo en esta ruta.';
+   else if(!res.ok)p.textContent='Error HTTP '+res.status;
+   else if(res.headers.get('Content-Type')?.includes('text/html'))p.textContent='El servidor devolvió una página HTML en lugar del MP3. Revisa la ruta.';
+  }catch{}
+ };
+ a.src=path;
+});
+</script>
+<p>La carpeta <code>audio</code> debe estar junto a <code>prueba.html</code>. Comprueba que Windows no haya añadido una segunda extensión, como .mp3.mp3. Después de corregir los nombres, recarga esta página.</p></html>
