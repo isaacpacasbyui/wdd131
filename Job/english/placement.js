@@ -11,7 +11,7 @@ function intro(){
  <strong>64 preguntas · 50 minutos en total</strong>
  <ol><li>Gramática y vocabulario · 40 preguntas</li><li>Comprensión auditiva · 3 audios, 12 preguntas</li><li>Comprensión lectora · 3 textos, 12 preguntas</li></ol>
  <p>Usa audífonos y responde sin ayuda. Puedes escuchar cada audio dos veces en total. Cada audio y lectura tiene cuatro preguntas en una página. Puedes revisar tus respuestas hasta avanzar. Después no podrás regresar.</p>
- <p>Al llegar a 00:00 se cierra la prueba y se intenta abrir WhatsApp con tu nombre y resultado. Pulsa Enviar para compartirlo. Los datos de este intento se guardan en esta pestaña.</p>
+ <p>Al llegar a 00:00 termina la prueba. Podrás elegir tu curso y horario antes de compartir el resultado por WhatsApp. Los datos de este intento se guardan en esta pestaña.</p>
  <form id="start"><label>Nombre y apellido<input id="student" required maxlength="75" autocomplete="name" pattern=".*\\S.*"></label>
  <button class="button button-primary">Comenzar · 50:00</button></form></section>`;
  $('start').onsubmit=e=>{
@@ -144,31 +144,81 @@ function grade(){
  else if(l<9||sum(48,52)<3)rank=Math.min(rank,3);
  const band=rank<2?0:rank<4?1:2;
  const level=['A1 o inicial','A2','B1','B2','C1 o superior'][rank];
- const group=['Básico (A1–A2)','Intermedio (B1–B2)','Avanzado (C1–C2)'][band];
- const recommended=state.course===8?8:state.course!==null&&state.course<5?rank:5+band;
  const count=state.answers.filter(a=>a!=null).length;
- state.recommended=recommended;
- state.report=['PEPT · '+count+'/64 respondidas','Gramática y vocabulario: '+g+'/40','Listening: '+l+'/12','Reading: '+r+'/12','Puntaje: '+score.toFixed(2)+'/100',
- 'Nivel orientativo: '+level,'Grupo de conversación: '+group,
- state.course===null?'':'Interés: '+label(courses[state.course]),state.expired?'Tiempo agotado. Las preguntas sin respuesta cuentan como cero.':'Prueba completada.'].filter(Boolean).join('\n');
+ const names=['Curso de inglés básico A1','Curso de inglés básico A2','Curso de inglés intermedio B1','Curso de inglés intermedio B2','Curso de inglés avanzado C1','Curso de inglés conversacional: Básico (A1-A2)','Curso de inglés conversacional: Intermedio (B1-B2)','Curso de inglés conversacional: Avanzado (C1-C2)','Curso de inglés para profesionales'];
+ const allowed=[rank];
+ if(rank<4)allowed.push(rank+1);
+ allowed.push(5+band);
+ if(rank>=3)allowed.push(8);
+ state.report=['Examen de nivel · '+count+'/64 respondidas','Gramática y vocabulario: '+g+'/40','Listening: '+l+'/12','Reading: '+r+'/12','Puntaje: '+score.toFixed(2)+'/100','Nivel orientativo: '+level].join('\n');
+ return allowed.map(id=>names[id]);
 }
 function finish(expired){
  if(state.done)return;
- state.done=true;state.expired=expired;clearInterval(interval);stopAudio();grade();save();
- result();
- if(expired)location.href=$('send').href;
+ state.done=true;state.expired=expired;clearInterval(interval);stopAudio();result();
 }
 function result(){
- exam.innerHTML=`<section class="panel"><p class="course-level">PLISCOMPANY · RESULTADO</p>
- <h1>${state.expired?'Tiempo agotado':'Prueba finalizada'}</h1>
- <strong id="who"></strong><p class="report" id="summary"></p>
- <p>La ubicación es orientativa. Confirmaremos tu expresión oral en clase.</p>
- <a id="send" target="_blank" rel="noopener noreferrer" class="button button-primary">Enviar resultado por WhatsApp</a>
- <p>Revisa el mensaje y pulsa Enviar. Si WhatsApp no se abre, comparte el resultado con el +593 99 880 0265.</p>
- <a class="button button-secondary" href="inscripcion.html?curso=${state.recommended}&resultado=1">Inscribirme · ${label(courses[state.recommended])}</a>
+ const eligible=grade();save();
+ const options=items=>items.map(s=>'<option>'+s+'</option>').join('');
+ const payments=['Mensual · $40 al mes','Pago único · $180 por el curso completo (10 % de descuento incluido)'];
+ const status=state.expired?'Tiempo agotado. Las preguntas sin respuesta cuentan como cero.':'Prueba completada.';
+ exam.innerHTML=`<section class="panel results">
+ <p class="course-level">PLISCOMPANY · EXAMEN DE NIVEL</p>
+ <h1>${state.expired?'Tiempo agotado':'Prueba completada'}</h1>
+ <p id="who"></p>
+ <div class="report"><div id="summary"></div><h2>Cursos que puede escoger acorde a los resultados del examen y su nivel</h2><ul>${eligible.map(name=>'<li>'+name+'</li>').join('')}</ul></div>
+ ${state.expired?'<p>Las preguntas sin respuesta cuentan como cero.</p>':''}
+ <form id="preferences" novalidate>
+ <h2>Elige tu curso y horario</h2>
+ <div class="columns">
+ <label>Curso<select id="course" required><option value="">Selecciona el curso</option>${options(eligible)}</select></label>
+ <label>Días de clase<select id="day" required><option value="">Selecciona dos días</option>${options(slots)}</select></label>
+ <label>Hora de Ecuador<select id="hour" required><option value="">Selecciona la hora</option>${options(classHours)}</select></label>
+ </div>
+ <p id="chosen" aria-live="polite"></p>
+ <fieldset class="payments"><legend>Forma de pago</legend>
+ ${payments.map((s,i)=>`<label class="choice"><input type="radio" name="payment" value="${i}" required>${s}</label>`).join('')}</fieldset>
+ <p><b>*NOTA:</b> Una vez confirmado el cupo en el horario que escogiste y realizado el pago según la modalidad elegida, se te agregará al grupo de tu clase en WhatsApp, donde recibirás el enlace para la clase virtual.</p>
+ <label class="check"><input type="checkbox" required id="confirm"><span><b>*ATENCIÓN:</b> Verifica que el horario y el nivel del curso escogidos sean los correctos.</span></label>
+ <div role="alert" id="warning"></div>
+ <button class="button button-primary" id="send">Enviar resultados por WhatsApp</button>
+ <small>Revisa el mensaje en WhatsApp y pulsa Enviar para solicitar tu cupo.</small>
+ </form>
  <button id="reset" class="plain">Borrar mis datos e iniciar otro intento</button></section>`;
- $('who').textContent=state.name;$('summary').textContent=state.report;
- $('send').href=whatsapp('Hola, PlisCompany. Soy '+state.name+'.\n'+state.report);
+ $('who').textContent=state.name;
+ $('summary').textContent=state.report;
+ const form=$('preferences'),confirmed=$('confirm');
+ function update(){
+  $('chosen').textContent=[$('course').value,$('day').value,$('hour').value].filter(Boolean).join(' · ');
+ }
+ for(const id of ['course','day','hour']){
+  const value=state.preferences?.[id];
+  if(value)$(id).value=value;
+ }
+ if(payments[state.preferences?.payment])form.elements.payment.value=state.preferences.payment;
+ update();
+ form.onchange=e=>{
+  $('warning').textContent='';
+  if(e.target===confirmed)return;
+  confirmed.checked=false;
+  state.preferences={course:$('course').value,day:$('day').value,hour:$('hour').value,payment:form.elements.payment.value};
+  update();save();
+ };
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(!confirmed.checked){
+   $('warning').textContent='Necesitas marcar la casilla de confirmación para enviar los resultados.';
+   confirmed.focus();return;
+  }
+  if(!form.reportValidity())return;
+  const course=$('course').value,day=$('day').value,hour=$('hour').value,pay=payments[form.elements.payment.value];
+  if(!eligible.includes(course)||!slots.includes(day)||!classHours.includes(hour)||!pay)return;
+  const message=['Hola, PlisCompany. Soy '+state.name+'.',state.report,status,
+   'Clases que puede escoger de acuerdo a su resultado:',...eligible.map(n=>'- '+n),
+   'Quiero inscribirme en el curso'+course.slice(5)+'.',
+   'Horario: '+day+', de '+hour+' (Hora Ecuador).','Pago: '+pay+'.','¿Me confirman si hay cupo?'].join('\n');
+  location.href=whatsapp(message);
+ };
  $('reset').onclick=()=>{try{sessionStorage.removeItem(storageKey)}catch{}state=null;intro()};
  exam.scrollIntoView();
 }
@@ -181,6 +231,26 @@ window.addEventListener('pagehide',()=>{clearInterval(interval);stopAudio()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state&&!state.done)tick()});
 const blockStyles=document.createElement('style');
 blockStyles.textContent=`
+.panel.results{max-width:70rem}
+.results h1{max-width:100%}
+.results .report{white-space:normal;padding:clamp(1rem,3vw,1.7rem)}
+.results #summary{white-space:pre-line}
+.results #who{font-weight:bold;font-size:1.2rem}
+.results h2,.results legend{font-size:clamp(1.25rem,2vw,1.55rem);margin:1.2rem 0 .5rem}
+.results ul{padding-left:1.2rem;margin:0}
+.columns,.payments{display:grid;gap:.9rem}
+.results .columns label{margin:.5rem 0}
+.results select{font-weight:400;font-size:1rem;text-overflow:ellipsis}
+.results .check{display:flex;gap:.85rem;align-items:flex-start;cursor:pointer;padding:1rem;background:var(--ivory);border-radius:.6rem;font-weight:400}
+.results #confirm{width:1.35rem;height:1.35rem;flex:none;margin:.1rem 0;accent-color:var(--navy)}
+.results #chosen{font-weight:bold;margin-top:.25rem;color:var(--text-muted)}
+.results #chosen:empty{display:none}
+.results .choice{margin:0}
+.results #warning{color:#922d16;font-weight:bold;margin-bottom:.65rem}
+@media(min-width:56rem){
+ .columns{grid-template-columns:1.65fr 1fr 1.1fr}
+ .payments{grid-template-columns:1fr 1fr}
+}
 .split #question{position:static;min-width:0}
 .split legend{font-size:1.25rem;line-height:1.32}
 .split fieldset+fieldset{margin-top:1.6rem}
