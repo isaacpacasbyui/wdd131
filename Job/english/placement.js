@@ -1,6 +1,6 @@
 "use strict";
 const exam=$('exam');
-let state=readAttempt(), interval, audio, speech, playing=false;
+let state=readAttempt(), interval, audio, playing=false;
 function save(){
  try{sessionStorage.setItem(storageKey,JSON.stringify(state))}catch{}
 }
@@ -38,7 +38,7 @@ function tick(){
 }
 function stopAudio(){
  if(audio){audio.pause();audio=null}
- if(speech){speech=null;window.speechSynthesis.cancel()}
+
  playing=false;
 }
 function loadContext(group){
@@ -60,31 +60,35 @@ function loadContext(group){
   btn.disabled=playing||state.plays[group]>=2;
   btn.textContent=playing?'Reproduciendo…':state.plays[group]>=2?'Reproducciones agotadas':'Escuchar · '+(2-state.plays[group])+' de 2 disponibles';
  }
- function end(failed=false){
-  if(state.done||!btn.isConnected)return;
-  if(failed){state.plays[group]--;save();notice.textContent='No se pudo reproducir. Revisa el sonido y vuelve a intentarlo. No se descontó la escucha.'}
-  playing=false;refresh();
- }
- function fallback(){
-  if(!btn.isConnected||state.done)return;
-  if(!window.speechSynthesis){end(true);return}
-  notice.textContent='Voz de respaldo del navegador. El archivo de audio no está disponible.';
-  const utterance=new SpeechSynthesisUtterance(item.text);
-  speech=utterance;
-  utterance.lang=group===2?'en-GB':'en-US';
-  utterance.rate=[0.78,0.94,1.02][group];
-  utterance.onend=()=>{if(speech===utterance)end()};
-  utterance.onerror=()=>{if(speech===utterance)end(true)};
-  speechSynthesis.speak(utterance);
- }
- btn.onclick=async()=>{
+ btn.onclick=()=>{
   if(!tick()||playing||state.plays[group]>=2)return;
-  playing=true;state.plays[group]++;save();refresh();notice.textContent='';
-  const track=new Audio(item.mp3);
+  playing=true;refresh();notice.textContent='Cargando grabación…';
+  const track=new Audio();
   audio=track;
-  track.onended=()=>end();
-  track.onerror=()=>{if(audio===track){audio=null;fallback()}};
-  try{await track.play()}catch{if(audio===track){audio=null;fallback()}}
+  let counted=false;
+  const timeout=setTimeout(()=>fail('Tiempo de carga agotado.'),15000);
+  function fail(reason){
+   clearTimeout(timeout);
+   if(audio!==track)return;
+   track.pause();audio=null;
+   if(counted){state.plays[group]--;save()}
+   playing=false;refresh();
+   notice.textContent=reason+' Revisa '+item.mp3+'. No se descontó la escucha. Pulsa Escuchar para reintentar.';
+  }
+  track.onplaying=()=>{
+   clearTimeout(timeout);
+   if(audio!==track||state.done){track.pause();return}
+   if(!counted){counted=true;state.plays[group]++;save()}
+   notice.textContent='';
+  };
+  track.onended=()=>{
+   clearTimeout(timeout);
+   if(audio!==track)return;
+   audio=null;playing=false;refresh();
+  };
+  track.onerror=()=>fail(track.error?.code===3?'No se pudo decodificar el audio.':'Archivo inaccesible o formato incompatible.');
+  track.src=new URL(item.mp3,document.baseURI).href;
+  track.play().catch(e=>fail(e.name==='NotAllowedError'?'El navegador bloqueó la reproducción.':'No se pudo abrir el MP3.'));
  };
  refresh();
 }
