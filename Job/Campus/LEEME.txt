@@ -1,0 +1,65 @@
+PLISCOMPANY | CAMPUS VIRTUAL
+Guía de uso para Cesar Pacas
+Versión 2. Si ya usas el campus, lee ACTUALIZAR.txt antes de comenzar.
+
+1. Portal privado en línea
+https://pliscompany-campus-ec.stirringmalt5.chatgpt.site
+En el pie elige Acceso del personal > Administrativo > Acceso de gerencia general.
+Antes de compartir el sitio, configura tu contraseña de 12 caracteres o más.
+El primer registro activa la cuenta de Cesar Pacas. Guarda tu clave en un
+gestor de contraseñas. Evita reutilizar claves que hayas escrito en un chat.
+El sitio está restringido al propietario. El acceso externo para alumnos
+requiere cambiar la audiencia después de activar la gerencia y probar el portal.
+
+2. Copia independiente para Windows
+Extrae todo el ZIP. Instala Python 3.12 de 64 bits con pip y abre Iniciar.bat.
+La primera vez se necesita Internet para instalar dependencias. Introduce
+tu contraseña de gerencia dos veces en la consola. No verás caracteres al
+escribir. Deja la ventana abierta. Si el navegador no abre automáticamente,
+visita http://127.0.0.1:8000. Para cerrar usa Ctrl+C en la consola.
+Para restablecer la clave local ejecuta Iniciar.bat --clave desde cmd.
+Esta edición guarda sus datos en privado y Materiales, dentro de Campus.
+No se sincroniza con el sitio en línea. Respalda ambas carpetas completas
+con el programa detenido. No la subas a GitHub ni compartas sus copias.
+La aplicación requiere Python y almacenamiento persistente en el servidor.
+GitHub Pages puede alojar el catálogo y enlazar el campus.
+
+3. Registros
+Desde el pie de página entra como gerente general y elige una de las tres
+tarjetas. Si falta el segundo nombre, confirma que no tiene y vuelve a enviar.
+Para WhatsApp separa el prefijo del número. Ejemplo de Ecuador +593 y 991234567.
+Visualizar información abre las hojas. Cambia de pestaña para editar o exportar
+la hoja seleccionada a Excel. Las ediciones al archivo Excel no se importan.
+Cada registro tiene un curso o un cargo. Para cambiar de curso, edita el registro.
+No se admiten dos personas del mismo rol con el mismo primer nombre, apellido
+paterno y año. Editar un registro cierra las sesiones de esa persona.
+
+4. Accesos
+La secretaria y el secretario gestionan estudiantes y docentes. Los gerentes
+también gestionan la hoja administrativa. Solo la gerencia general tiene la hoja
+privada y acceso global a materiales. La clave de gerencia no se muestra.
+Los profesores entran por Académico y ven las dos bibliotecas de su curso.
+Los estudiantes eligen Inglés, su curso y Sí, soy estudiante.
+El portal en línea pide los tres datos y un código privado adicional. Cópialo
+al guardar y entrégalo por un canal privado. Si se pierde, edita la ficha y
+marca Generar un nuevo código privado.
+La copia local permite probar con los tres datos, sin código, solo en el
+equipo local. Para datos reales inicia desde cmd con estos dos comandos
+antes de registrar personas y mantén esa configuración en cada inicio.
+set CAMPUS_STRICT=1
+Iniciar.bat
+Si ya había registros sin código, edita cada uno y genera un código.
+Para otro despliegue de Python configura CAMPUS_ORIGIN con el origen HTTPS
+sin barra final, un proxy inverso que conserve Host y una carpeta persistente
+CAMPUS_DATA fuera de web. Limita cargas y peticiones en el proxy.
+
+5. Materiales y exámenes
+En Windows, abre Gestionar materiales y elige el curso, el tipo de usuario
+y una categoría. Usa Subir material o copia tus archivos a Materiales/Ingles.
+Consulta ACTUALIZAR.txt para ver ejemplos. Las cuatro áreas restantes todavía
+no tienen inscripción de estudiantes. El sitio en línea conserva su diseño
+anterior y su base de datos independiente.
+
+6. Comprobación técnica opcional
+En el entorno virtual instala httpx y ejecuta python probar.py. La prueba
+utiliza datos ficticios y una carpeta temporal, sin modificar tus registros.

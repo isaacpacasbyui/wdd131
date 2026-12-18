@@ -1,0 +1,60 @@
+PLISCOMPANY CAMPUS VIRTUAL  |  WINDOWS  |  VERSIÓN 2
+
+Si ya usas la primera versión
+
+1. Detén el servidor con Ctrl+C en la ventana de CMD.
+2. Haz una copia de seguridad de tu carpeta Campus fuera del repositorio.
+3. Descomprime el ZIP nuevo en Descargas. Abre la carpeta Campus extraída.
+4. Copia todo su contenido dentro de tu carpeta Campus original, al lado
+   de Iniciar.bat. Acepta reemplazar los archivos del programa y combinar
+   carpetas. Evita crear una segunda carpeta Campus dentro de la primera.
+   Conserva privado y .venv. El ZIP no incluye esas carpetas.
+5. Abre Iniciar.bat desde tu carpeta original. Usa la misma contraseña.
+   Si te pide crear una clave de gerente general, detente y verifica que
+   la carpeta original contenga privado/campus.sqlite3 y el archivo app.py.
+6. Abre tu curso y pulsa Ctrl+F5 si todavía ves el diseño anterior.
+
+Para una instalación nueva, consulta LEEME.txt.
+
+Dos maneras de agregar materiales
+
+A. Explorador de Windows
+   Abre Campus > Materiales > Ingles. Elige un curso y después Estudiante
+   o Profesor. Coloca el archivo en Libros (PDF), Audios (MP3), Videos (MP4)
+   o Examenes (PDF, MP3, MP4). También se admiten subcarpetas por unidad.
+
+   Ejemplos
+   Materiales\Ingles\A1\Estudiante\Libros\Libro del alumno.pdf
+   Materiales\Ingles\A1\Estudiante\Audios\Unidad 01\Pista 01.mp3
+   Materiales\Ingles\Conversacion B1-B2\Profesor\Videos\Clase 1.mp4
+   Materiales\Ingles\Ingles para profesionales\Profesor\Examenes\Clave.pdf
+
+   Espera a que termine la copia. En la sección correspondiente pulsa
+   Actualizar o F5. También se reflejan los cambios de nombre y las bajas.
+   Coloca los archivos dentro de una de las cuatro categorías, nunca en
+   privado. Para que el archivo se abra con facilidad usa la categoría de
+   su formato. No cambies los nombres de las carpetas incluidas en el ZIP.
+   Usa archivos válidos y completos, de hasta 1 GB. Los accesos directos,
+   enlaces simbólicos y los formatos no admitidos se omiten.
+
+B. Campus virtual
+   Gerencia general > Gestionar materiales > curso > Material estudiante
+   o Material académico profesor > categoría > Subir material.
+   El profesor también puede cargar desde su curso. Las cargas nuevas se
+   guardan en la misma carpeta que se utiliza en la opción A. Si el nombre
+   ya existe allí, cambia el nombre antes de subir. Los archivos antiguos
+   se siguen leyendo desde privado, sin moverlos ni duplicarlos.
+
+Los cursos son A1, A2, B1, B2, C1, Conversacion A1-A2, Conversacion B1-B2,
+Conversacion C1-C2 e Ingles para profesionales.
+
+Los archivos de Estudiante son descargables por el alumno inscrito. Las
+soluciones reservadas deben ir en Profesor. Examenes ofrece descargas, sin
+calificación automática. Retirar mueve archivos nuevos a Materiales\Retirados.
+Para restaurarlos, cópialos de vuelta a la carpeta correspondiente. Eliminar
+en materiales de la versión anterior sigue siendo permanente.
+
+Cierra el servidor para respaldar privado y Materiales juntos. No publiques
+esas carpetas en GitHub. Las dos vías alimentan la copia de Windows y no se
+sincronizan con el sitio alojado en Internet. Si configuraste CAMPUS_DATA,
+Materiales se encuentra dentro de ese directorio personalizado.
