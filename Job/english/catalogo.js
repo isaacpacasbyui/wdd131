@@ -17,19 +17,19 @@ window.plisCatalog = {
       "visible": false
     },
     {
-      "level": "B1",
-      "title": "Inglés intermedio",
+      "title": "Inglés Pre-Intermedio",
       "desc": "Cuenta experiencias, expresa opiniones y resuelve situaciones cotidianas.",
-      "id": 2,
+      "level": "B1",
       "goal": "Inglés general",
+      "id": 2,
       "visible": true
     },
     {
-      "level": "B1+",
-      "title": "Pre-Intermedio",
+      "title": "Inglés intermedio",
       "desc": "Gana fluidez al narrar experiencias, comparar alternativas y justificar tus opiniones.",
-      "id": 9,
+      "level": "B1+",
       "goal": "Inglés general",
+      "id": 9,
       "visible": false
     },
     {
