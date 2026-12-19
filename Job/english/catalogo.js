@@ -14,7 +14,7 @@ window.plisCatalog = {
       "desc": "Habla de tu rutina, de viajes y de tus planes con más soltura.",
       "id": 1,
       "goal": "Inglés general",
-      "visible": true
+      "visible": false
     },
     {
       "level": "B1",
