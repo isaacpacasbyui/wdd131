@@ -30,7 +30,7 @@ window.plisCatalog = {
       "desc": "Gana fluidez al narrar experiencias, comparar alternativas y justificar tus opiniones.",
       "id": 9,
       "goal": "Inglés general",
-      "visible": true
+      "visible": false
     },
     {
       "level": "B2",
@@ -38,7 +38,7 @@ window.plisCatalog = {
       "desc": "Argumenta tus ideas, comprende entrevistas y escribe textos detallados.",
       "id": 3,
       "goal": "Inglés general",
-      "visible": true
+      "visible": false
     },
     {
       "level": "C1",
@@ -46,7 +46,7 @@ window.plisCatalog = {
       "desc": "Trabaja el registro, la precisión y los matices del inglés académico y social.",
       "id": 4,
       "goal": "Inglés general",
-      "visible": true
+      "visible": false
     },
     {
       "level": "A1–A2",
@@ -54,7 +54,7 @@ window.plisCatalog = {
       "desc": "Practica diálogos breves sobre tu familia, tus gustos y la vida diaria.",
       "id": 5,
       "goal": "Conversación",
-      "visible": true
+      "visible": false
     },
     {
       "level": "B1–B1+",
@@ -62,7 +62,7 @@ window.plisCatalog = {
       "desc": "Narra experiencias, negocia planes y participa en discusiones grupales.",
       "id": 6,
       "goal": "Conversación",
-      "visible": true
+      "visible": false
     },
     {
       "level": "B2–C1",
@@ -70,7 +70,7 @@ window.plisCatalog = {
       "desc": "Debate, interpreta intenciones y defiende posturas con naturalidad.",
       "id": 7,
       "goal": "Conversación",
-      "visible": true
+      "visible": false
     },
     {
       "level": "Business English",
@@ -78,21 +78,21 @@ window.plisCatalog = {
       "desc": "Prepara entrevistas, reuniones, presentaciones y correos de trabajo.",
       "id": 8,
       "goal": "Inglés profesional",
-      "visible": true
+      "visible": false
     }
   ],
   "days": [
     {
       "name": "Lunes y martes",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Lunes y miércoles",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Lunes y jueves",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Lunes y viernes",
@@ -104,61 +104,61 @@ window.plisCatalog = {
     },
     {
       "name": "Martes y miércoles",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Martes y jueves",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Martes y viernes",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Martes y sábado",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Miércoles y jueves",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Miércoles y viernes",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Miércoles y sábado",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Jueves y viernes",
-      "visible": true
+      "visible": false
     },
     {
       "name": "Jueves y sábado",
-      "visible": true
+      "visible": false
     }
   ],
   "hours": [
     {
       "name": "7:00 a. m. a 9:00 a. m.",
-      "visible": true
+      "visible": false
     },
     {
       "name": "9:00 a. m. a 11:00 a. m.",
-      "visible": true
+      "visible": false
     },
     {
       "name": "11:00 a. m. a 1:00 p. m.",
-      "visible": true
+      "visible": false
     },
     {
       "name": "2:00 p. m. a 4:00 p. m.",
-      "visible": true
+      "visible": false
     },
     {
       "name": "4:00 p. m. a 6:00 p. m.",
-      "visible": true
+      "visible": false
     },
     {
       "name": "6:00 p. m. a 8:00 p. m.",
