@@ -7,7 +7,9 @@
     <meta name="description" content="Clases de inglés en vivo de PlisCompany. Niveles A1 a C1, conversación e inglés profesional. Prueba de ubicación gratuita.">
     <title>Cursos | PlisCompany English</title>
     <link rel="stylesheet" href="style.css">
+    <script src="catalogo.js" defer></script>
     <script src="main.js" defer></script>
+    <script src="personal.js" defer></script>
     
 </head>
 <body>
@@ -23,16 +25,18 @@
 <a href="courses.html" aria-current="page">Cursos</a>
 <a href="horarios.html">Horarios</a>
 <a href="prueba.html">Prueba gratis</a>
+<a class="campus" target="_blank" rel="noopener noreferrer" href="https://pliscompany-campus-a5257.web.app/">Campus Virtual</a>
 </nav></div></header>
 <main id="main" class="container finder"><h1>Cursos de inglés</h1><p class="finder-intro">Elige tu curso o descubre tu nivel con la prueba gratuita. Todas las clases se imparten en vivo por Microsoft Teams.</p>
 <form class="filters" id="filters">
-<label>Nivel<select id="level"><option value="">Todos los niveles</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+<label>Nivel<select id="level"><option value="">Todos los niveles</option><option>A1</option><option>A2</option><option>B1</option><option>B1+</option><option>B2</option><option>C1</option><option>C2</option></select></label>
 <label>Objetivo<select id="goal"><option value="">Todos los objetivos</option><option>Inglés general</option><option>Conversación</option><option>Inglés profesional</option></select></label>
 <button class="button button-secondary" type="reset">Limpiar filtros</button></form>
 <p class="results-status" role="status" id="count"></p><div class="course-grid" id="cards"></div></main><footer class="site-footer">
         <div class="container footer-inner">
             <p><strong>PlisCompany English</strong><span>Quito, Ecuador · Clases en línea</span></p>
             <div class="footer-links">
+                <button id="staff" type="button">Acceso del personal</button>
                 <a href="https://wa.me/593998800265">WhatsApp</a>
                 <a href="https://unsplash.com/photos/a-woman-sitting-at-a-desk-with-a-laptop-and-headphones-xuevkdoZmfc">Foto de Walls.io</a>
             </div>

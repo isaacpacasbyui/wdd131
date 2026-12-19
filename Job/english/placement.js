@@ -7,7 +7,7 @@ function save(){
 function intro(){
  exam.innerHTML=`<section class="panel"><p class="course-level">PLISCOMPANY ENGLISH PLACEMENT TEST</p>
  <h1>Prueba de ubicación</h1>
- <p>${selected===null?'Descubre tu nivel de inglés.':'Curso de interés · '+label(courses[selected])}</p>
+ <p>${selected===null?'Descubre tu nivel de inglés.':'Curso de interés · '+esc(label(courses.find(c=>c.id===selected)))}</p>
  <strong>64 preguntas · 50 minutos en total</strong>
  <ol><li>Gramática y vocabulario · 40 preguntas</li><li>Comprensión auditiva · 3 audios, 12 preguntas</li><li>Comprensión lectora · 3 textos, 12 preguntas</li></ol>
  <p>Usa audífonos y responde sin ayuda. Puedes escuchar cada audio dos veces en total. Cada audio y lectura tiene cuatro preguntas en una página. Puedes revisar tus respuestas hasta avanzar. Después no podrás regresar.</p>
@@ -139,19 +139,18 @@ function grade(){
  const sum=(a,b)=>hits.slice(a,b).reduce((v,n)=>v+n,0);
  const g=sum(0,40),l=sum(40,52),r=sum(52,64);
  const score=(g*21+l*80+r*50)/24;
- let rank=[25,40,55,70].filter(n=>score>=n).length;
+ const levels=['A1','A2','B1','B1+','B2','C1'];
+ let rank=[25,40,47.5,55,70].filter(n=>score>=n).length;
  if(l<5)rank=Math.min(rank,1);
- else if(l<9||sum(48,52)<3)rank=Math.min(rank,3);
- const band=rank<2?0:rank<4?1:2;
- const level=['A1 o inicial','A2','B1','B2','C1 o superior'][rank];
+ else if(l<9||sum(48,52)<3)rank=Math.min(rank,4);
+ const current=levels[rank], next=levels[rank+1];
+ const level=rank===0?'A1 o inicial':rank===5?'C1 o superior':current;
  const count=state.answers.filter(a=>a!=null).length;
- const names=['Curso de inglés básico A1','Curso de inglés básico A2','Curso de inglés intermedio B1','Curso de inglés intermedio B2','Curso de inglés avanzado C1','Curso de inglés conversacional: Básico (A1-A2)','Curso de inglés conversacional: Intermedio (B1-B2)','Curso de inglés conversacional: Avanzado (C1-C2)','Curso de inglés para profesionales'];
- const allowed=[rank];
- if(rank<4)allowed.push(rank+1);
- allowed.push(5+band);
- if(rank>=3)allowed.push(8);
+ const conversation=['A1–A2','B1–B1+','B2–C1'][Math.floor(rank/2)];
+ const allowed=courses.filter(c=>c.goal==='Inglés general'?
+  [current,next].includes(c.level):c.goal==='Conversación'?c.level===conversation:rank>=4);
  state.report=['Examen de nivel · '+count+'/64 respondidas','Gramática y vocabulario: '+g+'/40','Listening: '+l+'/12','Reading: '+r+'/12','Puntaje: '+score.toFixed(2)+'/100','Nivel orientativo: '+level].join('\n');
- return allowed.map(id=>names[id]);
+ return allowed.map(c=>'Curso de '+label(c));
 }
 function finish(expired){
  if(state.done)return;
@@ -159,14 +158,14 @@ function finish(expired){
 }
 function result(){
  const eligible=grade();save();
- const options=items=>items.map(s=>'<option>'+s+'</option>').join('');
+ const options=items=>items.map(s=>'<option>'+esc(s)+'</option>').join('');
  const payments=['Mensual · $40 al mes','Pago único · $180 por el curso completo (10 % de descuento incluido)'];
  const status=state.expired?'Tiempo agotado. Las preguntas sin respuesta cuentan como cero.':'Prueba completada.';
  exam.innerHTML=`<section class="panel results">
  <p class="course-level">PLISCOMPANY · EXAMEN DE NIVEL</p>
  <h1>${state.expired?'Tiempo agotado':'Prueba completada'}</h1>
  <p id="who"></p>
- <div class="report"><div id="summary"></div><h2>Cursos que puede escoger acorde a los resultados del examen y su nivel</h2><ul>${eligible.map(name=>'<li>'+name+'</li>').join('')}</ul></div>
+ <div class="report"><div id="summary"></div><h2>Cursos que puede escoger acorde a los resultados del examen y su nivel</h2><ul>${eligible.map(name=>'<li>'+esc(name)+'</li>').join('')}</ul></div>
  ${state.expired?'<p>Las preguntas sin respuesta cuentan como cero.</p>':''}
  <form id="preferences" novalidate>
  <h2>Elige tu curso y horario</h2>
@@ -187,6 +186,11 @@ function result(){
  <button id="reset" class="plain">Borrar mis datos e iniciar otro intento</button></section>`;
  $('who').textContent=state.name;
  $('summary').textContent=state.report;
+ if(!eligible.length||!openEnrollment){
+  $('preferences').outerHTML=closed;
+  $('reset').onclick=resetExam;
+  return;
+ }
  const form=$('preferences'),confirmed=$('confirm');
  function update(){
   $('chosen').textContent=[$('course').value,$('day').value,$('hour').value].filter(Boolean).join(' · ');
@@ -219,7 +223,8 @@ function result(){
    'Horario: '+day+', de '+hour+' (Hora Ecuador).','Pago: '+pay+'.','¿Me confirman si hay cupo?'].join('\n');
   location.href=whatsapp(message);
  };
- $('reset').onclick=()=>{try{sessionStorage.removeItem(storageKey)}catch{}state=null;intro()};
+ $('reset').onclick=resetExam;
+ function resetExam(){try{sessionStorage.removeItem(storageKey)}catch{}state=null;intro()};
  exam.scrollIntoView();
 }
 function resume(){

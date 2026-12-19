@@ -1,0 +1,74 @@
+PLISCOMPANY | CAMPUS VIRTUAL · FIREBASE Y GOOGLE DRIVE
+
+1. Extrae el ZIP completo en una carpeta nueva fuera de tu repositorio.
+2. Abre EMPEZAR.html en Chrome o Edge. Mantén juntas las carpetas extraídas.
+3. Sigue el asistente. El ZIP que genera es el que debes subir a Cloud Shell.
+4. El ZIP opcional Enlaces_GitHub.zip se usa únicamente para el catálogo.
+
+No necesitas instalar Python ni ejecutar Iniciar.bat. El asistente se abre
+sin credenciales y no envía tu configuración a otros sitios. Necesitarás
+Internet para la consola de Google, el despliegue y los accesos reales.
+
+La portada se puede revisar abriendo public/index.html en la carpeta original.
+La vista previa no da acceso a cuentas o enlaces hasta configurar Firebase.
+No publiques la plantilla de reglas sin reemplazar el UID. Usa EMPEZAR.html.
+No guardes contraseñas de estudiantes, claves privadas, archivos de cuentas de
+servicio, bases SQLite o listados descargados dentro de public ni en GitHub.
+
+MODELO
+• Hosting clásico sirve la carpeta public. Las reglas se publican en Firestore.
+• Authentication gestiona las contraseñas. Los alumnos, docentes y personal
+  crean contraseña y validan el correo después de inscribirse. Ningún usuario
+  puede asignarse un curso, ni siquiera si logra crear una cuenta de acceso.
+• La gerencia general se fija por UID, no por la primera persona que llega.
+• Una ficha por correo, con un rol y una asignación. El correo se normaliza
+  a minúsculas. Para usuarios de Drive usa su cuenta de Google correspondiente.
+• Los registros de la versión Windows se deben volver a introducir. Las tres
+  hojas de Excel sirven para consulta, sin importar contraseñas antiguas.
+• El catálogo externo está configurado en public/main.js, constante catalog.
+• Conserva las copias originales de tus materiales y revisa periódicamente
+  las cuotas de Firebase y Drive. El asistente está pensado para un proyecto
+  nuevo Spark. No activa facturación ni utiliza Cloud Storage ni Functions.
+
+PERMISOS
+• Gerencia general administra todas las fichas y todos los enlaces.
+• Gerentes registrados gestionan las tres hojas. La secretaría solo gestiona
+  docentes y estudiantes. Ninguno puede editar su propia ficha.
+• Profesores administran los enlaces para alumnos y docentes de su curso.
+• Un alumno accede únicamente a los enlaces de estudiante de su curso.
+• Los roles y suspensiones se evalúan en Firestore. Para revocar un enlace ya
+  conocido también debes retirar los permisos en Google Drive. Los archivos
+  descargados anteriormente no pueden recuperarse a distancia.
+• Drive debe permanecer en acceso Restringido. Revisa permisos heredados de
+  las carpetas superiores. No publiques las soluciones al lado de los exámenes.
+
+MANTENIMIENTO
+EMPEZAR.html crea los archivos a partir de la copia de fuentes/plantilla.js.
+Después de configurar el proyecto conserva el ZIP de publicación y edita la
+copia configurada. Para futuras publicaciones comprime sus archivos directamente
+en la raíz del ZIP. No uses la plantilla inicial para regenerar cambios posteriores.
+Si solo cambió el diseño puedes desplegar únicamente Hosting.
+El dominio de tu campus será https://ID-DEL-PROYECTO.web.app/ tras publicar.
+
+Documentación
+https://firebase.google.com/docs/hosting/quickstart?hl=es
+https://firebase.google.com/docs/auth/web/password-auth?hl=es-419
+https://firebase.google.com/docs/firestore/quickstart?hl=es-419
+https://support.google.com/drive/answer/7166529?hl=es
+
+ACTUALIZACIÓN DE NIVELES
+Para ver los cursos antes de configurar Firebase, abre public/index.html
+y selecciona Inglés. Hay seis niveles generales, tres cursos de conversación
+y un curso de inglés para profesionales.
+
+Si ya tienes el campus publicado, conserva el proyecto, la configuración
+y el UID de gerencia. Haz una copia antes de actualizar. Publica tanto las
+reglas de Firestore como Hosting. Si modificaste archivos, combina los
+cambios antes de publicar. El paquete opcional de GitHub ahora incluye
+Job/english/main.js. Conserva los archivos de la prueba y los recursos.
+
+B1 conserva c03 y ahora figura como pre-intermedio. B1+ utiliza c22.
+Revisa qué alumnos, profesores y enlaces del antiguo B1 corresponden a B1+.
+Los cursos de conversación conservan sus asignaciones. Revisa los grupos
+intermedio y avanzado por el cambio de rangos. Actualiza también los permisos
+de Drive al mover alumnos y separa las carpetas de estudiantes y profesores.

@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner() {
+    return request.auth != null && request.auth.uid == 'UID_GERENCIA';
+  }
+  function verified() {
+    return request.auth != null && request.auth.token.email_verified == true && request.auth.token.email is string;
+  }
+  function email() { return request.auth.token.email.lower(); }
+  function me() { return get(/databases/$(database)/documents/people/$(email())).data; }
+  function team() { return verified() && me().enabled && me().role == 'admin'; }
+  function manage(kind) {
+    return owner() || (team() && (kind in ['student','teacher'] || (kind=='admin' && me().assignment=='Gerente')));
+  }
+  function academic(id,area,writing) {
+    return owner() || (verified() && me().enabled && me().assignment==id &&
+       (me().role=='teacher' || (!writing && area=='student' && me().role=='student')));
+  }
+  function text(v,n) { return v is string && v.size()>0 && v.size()<=n; }
+  function course(id) {return id in ['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22'];}
+  function person(p,id) {
+   return p.keys().hasOnly(['email','first','middle','paternal','maternal','birth','phone','prefix','role','enabled','assignment'])
+    && p.email==id && p.email==p.email.lower() && text(p.email,254) && p.email.matches('[^ /@]+@[^ /@]+[.][^ /@]+')
+    && p.enabled is bool && text(p.first,70) && text(p.paternal,70) && text(p.maternal,70) && p.middle is string && p.middle.size()<=70
+    && p.birth.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') && p.phone.matches('[0-9]{6,14}') && p.prefix.matches('[+][1-9][0-9]{0,3}')
+    && ((p.role=='admin' && p.assignment in ['Gerente','Secretario','Secretaria']) ||
+        (p.role=='student' && (p.assignment.matches('c0[1-9]') || p.assignment=='c22')) || (p.role=='teacher' && course(p.assignment)));
+  }
+  match /people/{id} {
+   allow get: if owner() || (verified() && email()==id) || (team() && (resource==null || manage(resource.data.role)));
+   allow list: if manage(resource.data.role);
+   allow create: if manage(request.resource.data.role) && email()!=id && person(request.resource.data,id);
+   allow update: if manage(resource.data.role) && email()!=id && resource.data.role==request.resource.data.role && person(request.resource.data,id);
+  }
+  match /courses/{id}/areas/{area}/folders/{folder}/links/{key} {
+   function scopeOK() {return course(id) && area in ['teacher','student'] && folder in ['Libros','Audios','Videos','Examenes'];}
+   function validLink(p) {
+    return p.keys().hasOnly(['title','unit','url']) && text(p.title,120) && p.unit is string && p.unit.size()<=90
+      && text(p.url,2048) && p.url.matches('https://(drive[.]google[.]com|docs[.]google[.]com|forms[.]gle)/[^ ]+');
+   }
+   allow read: if scopeOK() && academic(id,area,false);
+   allow create,update: if scopeOK() && academic(id,area,true) && validLink(request.resource.data);
+   allow delete: if scopeOK() && academic(id,area,true);
+  }
+ }
+}

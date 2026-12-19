@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlisCompany | Publicar el campus</title><style>
+*{box-sizing:border-box}body{background:#f3f6fc;color:#122b4e;font:16px/1.6 'Segoe UI',Arial,sans-serif;margin:0}
+main{width:min(900px,94%);margin:26px auto 64px}header,section{background:white;padding:clamp(18px,4vw,36px);margin:16px 0;border:1px solid #dce3ef;border-radius:19px}
+header{background:#0c254a;color:white;border-bottom:6px solid #ffcb49}header b{color:#ffcb49;letter-spacing:2px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.025em;margin:0 0 12px}h1{margin-top:16px;font-size:clamp(30px,5vw,44px)}
+p{margin:10px 0}a{color:#1056bf;font-weight:600}header a{color:white}
+li{margin-bottom:9px}ol,ul{padding-left:24px}summary{cursor:pointer;font-weight:700}
+label{display:block;margin:16px 0 6px;font-weight:650}input,textarea,pre{padding:14px;font:14px/1.45 Consolas,monospace;display:block;background:#f6f9ff;border:1px solid #a4b8d4;width:100%;border-radius:10px}
+textarea{height:154px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:600 15px 'Segoe UI',sans-serif;cursor:pointer;background:#125bc6;color:white;padding:13px 20px;border:0;border-radius:9px;margin:14px 6px 6px 0}button:hover{background:#0d386e}
+aside{background:#fff4d5;border-left:4px solid #ffbe27;padding:12px 18px;border-radius:8px;color:#644700}
+output{display:block;color:#913304;font-weight:600}small{color:#466280}code{overflow-wrap:anywhere}
+#url{overflow-wrap:anywhere}#copy{margin-top:0}details{margin:16px 0}
+</style></head><body><main>
+<header><b>PLISCOMPANY · FIREBASE + GOOGLE DRIVE</b><h1>Publica tu campus virtual</h1>
+<p>Esta guía funciona en tu navegador. Conserva esta ventana abierta mientras configuras Firebase en otra pestaña.</p>
+<a href="public/index.html" target="_blank" rel="noopener">Ver portada y cursos sin iniciar sesión ↗</a></header>
+<section><h2>1. Crea el proyecto gratuito</h2>
+<ol><li>Abre la <a target="_blank" rel="noopener" href="https://console.firebase.google.com/">consola de Firebase</a> con tu cuenta de Google. Crea un proyecto nuevo para PlisCompany. Puedes omitir Analytics.</li>
+<li>Conserva el plan <b>Spark</b>. Este campus usa Hosting clásico, Authentication y Firestore. No crees un bucket de Storage ni actives App Hosting o facturación.</li>
+<li>En <b>Authentication → Comenzar → Método de acceso</b> habilita <b>Correo electrónico y contraseña</b>. Guarda. Mantén disponible la creación de cuentas de usuario.</li>
+<li>En <b>Authentication → Usuarios → Agregar usuario</b>, crea tu cuenta de gerencia con tu correo y una contraseña nueva y única. Copia el <b>UID</b> de esa fila. Solo esa cuenta tendrá gerencia general.</li>
+<li>En <b>Firestore Database → Crear base de datos</b> elige edición <b>Standard</b>, modo nativo, ID <b>(default)</b>, la región más apropiada para tus alumnos y <b>modo de producción</b>. No uses reglas abiertas. Usa este proyecto exclusivamente para el campus.</li></ol>
+<aside>Las reglas incluidas reemplazarán las de la base de datos predeterminada. Publica solo en el proyecto nuevo. Nunca pegues contraseñas ni claves privadas en esta página.</aside>
+</section>
+<section><h2>2. Conecta tu aplicación web</h2>
+<p>Desde la descripción general del proyecto elige el icono <b>&lt;/&gt; Web</b>. Registra la app con el nombre Campus. Si ya la registraste, entra en Configuración del proyecto → General → Tus apps → Configuración del SDK → Config.</p>
+<p>Copia el bloque de configuración web que comienza con <code>const firebaseConfig = {</code> y termina con <code>};</code>. Aquí no se ejecuta el texto pegado. Solo se leen los campos públicos que necesita la aplicación.</p>
+<label for="conf">Configuración web de Firebase</label><textarea id="conf" autocomplete="off" spellcheck="false" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;…&quot;,&#10;  authDomain: &quot;…&quot;,&#10;  projectId: &quot;…&quot;,&#10;  appId: &quot;…&quot;&#10;};"></textarea>
+<label for="uid">UID de tu usuario de gerencia general</label><input id="uid" autocomplete="off" placeholder="Cópialo de Authentication → Usuarios">
+<small>Usa el UID del usuario, no el correo ni el identificador del proyecto.</small><br>
+<button id="prepare">Generar ZIP para Firebase</button><output id="message" role="alert"></output>
+</section>
+<section><h2>3. Publica desde el navegador</h2>
+<p>Abre <a href="https://shell.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Shell</a> con la misma cuenta. Espera a que cargue y acepta la autorización de Google si se solicita.</p>
+<ol><li>En el menú de tres puntos elige <b>Subir archivo / Upload</b>. Sube el ZIP recién generado en el paso 2, sin descomprimir, al directorio de inicio de Cloud Shell. Evita que tu navegador añada «(1)» al nombre.</li>
+<li>Cuando termine, copia el comando generado aquí, pégalo en Cloud Shell y pulsa Enter. El comando usa una carpeta temporal nueva, publica las reglas y después la web. No exige instalar nada en Windows.</li></ol>
+<div id="commands" hidden>
+<p>Archivo que debes subir: <b id="filename"></b></p>
+<pre id="cmd"></pre><button id="copy">Copiar comando</button><output id="copied"></output>
+<p>Cuando aparezca <b>Deploy complete!</b>, abre <a href="#" id="url" target="_blank" rel="noopener"></a>.</p>
+</div>
+<aside id="empty">El comando y tu dirección aparecerán después de generar el ZIP en el paso 2.</aside>
+<details><summary>Si el comando falla</summary>
+<p>Si aparece «file not found», comprueba que el nombre del archivo en Cloud Shell coincida con el del comando y que lo subiste a tu directorio de inicio. Si aparece «permission denied», verifica la cuenta y el ID del proyecto. Si la consola solicita activar facturación, detente y comprueba que elegiste Hosting clásico y la base Standard predeterminada. Si la app ya está publicada, los cambios posteriores de cuentas y enlaces no requieren publicar de nuevo.</p></details>
+</section>
+<section><h2>4. Prueba los accesos y conecta Drive</h2>
+<ol><li>En el pie del campus elige <b>Acceso del personal → Administrativo → Acceso de gerencia general</b>. Utiliza el correo y contraseña del paso 1.</li>
+<li>En <b>Agregar estudiantes</b> registra un correo de prueba distinto, de tu propiedad, y el curso Inglés inicial. Usa datos ficticios en las pruebas. Una dirección corresponde a una ficha y un curso o cargo.</li>
+<li>En Drive prepara carpetas separadas para <b>Estudiante</b> y <b>Profesor</b>. No compartas la carpeta superior con los alumnos. Usa acceso general <b>Restringido</b> y agrega como <b>Lector</b> el correo de prueba solo en la carpeta de alumnos. Da al docente acceso a ambas. Copia el enlace de la carpeta o archivo.</li>
+<li>En <b>Gestionar materiales → Inglés inicial → Material estudiante → Libros → Agregar enlace</b>, escribe título y unidad y pega el enlace. También puedes usar una carpeta completa. Repite para audios, videos y exámenes, incluidos formularios de Google. Las respuestas y calificaciones automáticas del campus quedan para una fase posterior.</li>
+<li>Prueba una ventana privada. Elige Inglés → Inglés inicial → Sí, soy estudiante → <b>Primera vez · Crear contraseña</b>. Verifica el correo recibido y luego inicia sesión. Comprueba la descarga desde Drive, la denegación de A2 y la ausencia del material del profesor. Al abrir Drive selecciona la cuenta de prueba, no la de gerencia.</li>
+<li>En <b>Visualizar información</b> podrás editar, suspender y descargar cada hoja en Excel. Para cambiar un correo, suspende la ficha anterior y registra el nuevo. Si se retira un alumno o cambia de curso, actualiza también sus permisos en Drive.</li></ol>
+<aside>El campus guarda enlaces, no documentos de Drive. La inscripción y la suspensión en Firebase no cambian los permisos de Google. Una persona sin ficha puede crear una cuenta técnica, pero las reglas le impiden leer los cursos privados.</aside>
+</section>
+<section><h2>5. Enlaza tu catálogo de cursos</h2>
+<p>La opción <b>Ver cursos</b> del campus ya apunta al catálogo de PlisCompany. Tras probar la nueva página, genera los cambios opcionales para el repositorio <b>isaacpacasbyui/wdd131</b>.</p>
+<button id="catalog">Generar botones para el catálogo</button><output id="cm"></output>
+<p>Descomprime <b>Enlaces_GitHub.zip</b>. Contiene el botón Campus virtual en las cinco páginas del catálogo, su hoja de estilos, el catálogo de diez cursos y los filtros actualizados en main.js y la redirección de la dirección antigua <code>Job/Campus/web/</code>. Compara con tu versión actual y conserva tus cambios si modificaste el catálogo. El botón exacto para insertarlo manualmente aparecerá aquí.</p>
+<pre hidden id="snippet"></pre>
+<p>Haz una copia de seguridad antes de combinar. En GitHub abre la raíz de tu repositorio y elige <b>Add file → Upload files</b>. Arrastra únicamente la carpeta Job de los enlaces revisados y verifica las rutas antes de confirmar. Conserva las imágenes, los audios y los otros scripts del catálogo. No subas las carpetas privado, Materiales, .venv ni hojas con datos.</p></section>
+<section><h2>6. Conserva tu proyecto</h2><p>Guarda una copia del ZIP configurado para editar en Visual Studio Code. El directorio public contiene la web. Para publicar futuras modificaciones, vuelve a comprimir public, firebase.json y firestore.rules en la raíz, y repite el paso 3 con ese archivo. El asistente siempre parte de la versión original de este paquete.</p>
+<p>El registro anterior en SQLite no se importa automáticamente. Conserva tu copia local, exporta las tres hojas desde la versión anterior y vuelve a registrar a las personas con sus correos. No uses una contraseña compartida. Revisa las cuotas del plan y respalda tus registros periódicamente.</p></section>
+</main>
+<script src="fuentes/fflate.js"></script><script src="fuentes/plantilla.js"></script><script src="fuentes/asistente.js"></script>
+</body></html>

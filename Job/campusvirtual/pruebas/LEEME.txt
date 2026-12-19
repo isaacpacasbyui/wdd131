@@ -1,0 +1,13 @@
+Pruebas técnicas opcionales. No hacen falta para publicar.
+
+Se usaron firebase 13.5.1, @firebase/rules-unit-testing 6.0.0 y Node 24.
+Con un emulador Firestore en 127.0.0.1:8787 reservado para demo-plis,
+instala las dos dependencias de prueba en una copia de desarrollo y
+ejecuta node pruebas/reglas.mjs. El script borra solo los datos del
+proyecto de demostración del emulador. Las denegaciones esperadas
+aparecen en el registro. Nunca conectes esta prueba a un proyecto real.
+
+La web ya incluye el SDK compilado para navegador en public/firebase-sdk.js.
+El punto de entrada es fuentes/sdk.js. Puede reconstruirse con esbuild
+usando --bundle --minify --legal-comments=eof --outfile=public/firebase-sdk.js.
+El asistente usa fflate 0.8.4 solo de forma local para generar los ZIP.

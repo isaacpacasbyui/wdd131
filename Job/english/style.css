@@ -460,3 +460,24 @@ small{display:block;margin-top:.75rem}
 .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 legend:focus{outline:none}
 @media(max-width:37rem){#app,#workspace{min-width:0}#bar{gap:.3rem}#bar b{display:block;line-height:1.2}}
+
+.site-header nav .campus, .site-header nav .campus:hover{background:var(--navy);color:white}
+.site-header nav .campus:hover{text-decoration:underline}
+#staff{background:none;border:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;padding:.5rem}
+#editor{border:0;border-radius:1rem;width:min(94vw,43rem);max-height:88vh;padding:clamp(1rem,4vw,2rem);color:var(--navy)}
+#editor::backdrop{background:#10283ec2}
+#editor h2{margin:0 auto 0 0;font-size:1.45rem}
+#editor label{display:block;margin:1rem 0}
+#editor textarea{width:100%;min-height:6rem;font:inherit;padding:.6rem;border-radius:.5rem}
+.ed-top,.ed-list li{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.ed-top+.ed-top{margin-top:1rem}
+#editor button:not(.button),#draftBar button{cursor:pointer;font:inherit;font-weight:600;background:white;border:1px solid #a4b5bd;border-radius:.5rem;color:var(--navy);padding:.45rem .75rem}
+#editor button[aria-pressed=true],#editor #publish{color:white;background:var(--navy)}
+#editor button:hover,#draftBar button:hover{text-decoration:underline}
+.ed-list{padding:0;list-style:none}
+.ed-list li{border-top:1px solid var(--line);padding:.8rem 0;justify-content:space-between;overflow-wrap:anywhere}
+.ed-list small{display:block;color:var(--terracotta)}
+#draftBar{background:var(--green);justify-content:center;padding:.6rem}
+#feedback{font-weight:bold;color:var(--terracotta)}
+.course-card,#editor{overflow-wrap:anywhere}
+@media(max-width:55rem){.site-header nav,.header-inner{justify-content:center}}
